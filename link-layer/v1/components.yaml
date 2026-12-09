@@ -26,6 +26,7 @@ components:
         - "1.1"
         - "1.2.0"
     DataRateIndex:
+      description: a data rate, expressed as an index to a correspondence table in LoRaWAN Regional Parameters
       type: integer
       format: uint8
       minimum: 0
@@ -47,10 +48,11 @@ components:
       minimum: 1
       maximum: 15
     PingSlotPeriodicity:
-      description: Ping slot period in seconds
+      description: Ping period expressed in number of slots
       type: integer
       enum: [32, 64, 128, 256, 512, 1024, 2048, 4096]
     MaxDutyCycle:
+      description: maximum duty cycle, expressed as an index to a correspondence table in LoRaWAN Regional Parameters
       type: integer
       format: uint8
       minimum: 0

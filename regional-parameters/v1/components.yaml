@@ -32,6 +32,7 @@ components:
         - "RP002-1.0.5"
     RPBand:
       description: LoRaWAN Regional Parameters Band (Common Name)
+      type: string
       enum:
         - "EU868"
         - "US915"

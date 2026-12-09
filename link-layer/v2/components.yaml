@@ -1,0 +1,93 @@
+openapi: 3.1.0
+info:
+  title: LoRaWAN Link Layer Components (additional components used in device migration)
+  version: 2.0.0
+  contact:
+    name: LoRa Alliance
+    url: https://lora-alliance.org
+    email: admin@lora-alliance.org
+  license:
+    name: CC-BY-ND-4.0
+    url: https://creativecommons.org/licenses/by-nd/4.0/
+externalDocs:
+  url: https://resources.lora-alliance.org/document/ts019-1-0-0-device-migration-specification
+paths: {}
+components:
+  schemas:
+ 
+    RadioPower:
+      description: Power of a radio signal (radiated or conducted) expressed in dBm
+      type: number
+
+    PingSlotPeriodicity:
+      description: Ping slot period in milliseconds
+      type: integer
+      format: uint32
+      enum: [960, 1920, 3840, 7680, 15360, 30720, 61440, 122880]
+
+    ClassBTimeout:
+      description: Maximum delay (in seconds) for an end-device to answer a MAC request or a confirmed downlink frame. Used as CLASS_B_RESP_TIMEOUT in [LW104]. Optional for Class B
+      type: integer
+      minimum: 3
+
+    ClassCTimeout:
+      description: Maximum delay (in seconds) for an end-device to answer a MAC request or a confirmed downlink frame. Used as CLASS_C_RESP_TIMEOUT in [LW104]. Optional for Class C
+      type: integer
+      minimum: 3
+
+    UplinkDwellTime:
+      description: Uplink dwell time enabled on boot. Optional for OTAA and ABP
+      type: boolean
+
+    DownlinkDwellTime:
+      description: Downlink dwell time enabled on boot. Optional for OTAA and ABP
+      type: boolean
+
+    ADRACKLimit:
+      description: ADR ACK limit. Optional for OTAA and ABP
+      type: integer
+      minimum: 1
+
+    ADRACKDelay:
+      description: ADR ACK delay. Optional for OTAA and ABP
+      type: integer
+      minimum: 1
+
+    Channel:
+      description: Set of characteristics defining a LoRaWAN channel
+      type: object
+      properties:
+        ChannelIndex:
+          description: Index of the channel, as per correspondence table in LoRaWAN Regional Parameters
+          type: integer
+          format: uint8
+          minimum: 0
+          maximum: 255
+
+        UplinkFrequency:
+          description: Center frequency in uplink
+          allOf:
+            - $ref: "../../link-layer/v1/components.yaml#/components/schemas/Frequency"
+        UplinkStatus:
+          description: Status of the uplink frequency - true if active, false if disabled
+          type: boolean
+
+        DownlinkFrequency:
+          description: Center frequency in downlink
+          allOf:
+            - $ref: "../../link-layer/v1/components.yaml#/components/schemas/Frequency"
+        DownlinkStatus:
+          description: Status of the downlink frequency - true if active, false if disabled
+          type: boolean
+
+        ChannelDR:
+          description: Set of data rates (expressed as an index to a correspondence table in LoRaWAN Regional Parameters) allowed on the channel
+          type: array
+          items:
+            $ref: '../../link-layer/v1/components.yaml#/components/schemas/DataRateIndex'
+
+      required:
+        - ChannelIndex
+        - UplinkStatus
+        - DownlinkStatus
+        - ChannelDR

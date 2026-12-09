@@ -97,7 +97,7 @@ components:
               type: integer
               minimum: 3
             PingSlotPeriodicity:
-              description: Ping slot period (seconds). Optional for Class B.
+              description: Ping period expressed in number of slots. Optional for Class B.
               allOf:
                 - $ref: "../../link-layer/v1/components.yaml#/components/schemas/PingSlotPeriodicity"
             PingSlotDataRateIndex:
@@ -180,7 +180,9 @@ components:
             MaxNbTrans:
               description: Maximum number of retransmissions per data rate index (if less than the maximum of 15). Optional for OTAA and ABP.
               propertyNames:
-                $ref: "../../link-layer/v1/components.yaml#/components/schemas/DataRateIndex"
+                description: Data rate index (see DataRateIndex), as a decimal string.
+                type: string
+                pattern: "^([0-9]|1[0-5])$"
               additionalProperties:
                 type: integer
                 minimum: 1
